@@ -1,29 +1,55 @@
-# task-manager-frontend
+# Task Management Frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+A Vue 3 client for the [Task Management System](https://github.com/hebaskhail/Task-Management-System) API. Users sign in, then create, complete, filter, and delete their tasks.
 
-## Recommended IDE Setup
+## Features
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Login against the API with JWT, with a protected `/tasks` route
+- Create tasks with title, description, due date, and priority
+- Mark tasks as completed and delete them
+- Filter by status and page through the list
+- Form validation and confirmation dialogs with SweetAlert2
 
-## Customize configuration
+## Tech stack
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+Vue 3 (Composition API), Vue Router, Axios, SweetAlert2, Vite
 
-## Project Setup
+## Getting started
 
-```sh
+### Prerequisites
+
+- Node.js 18 or later
+- The [Task Management System](https://github.com/hebaskhail/Task-Management-System) API running locally or deployed
+
+### Installation
+
+```bash
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### Environment variables
 
-```sh
-npm run dev
+Create a `.env` file in the project root:
+
+| Variable | Description |
+| --- | --- |
+| `VITE_API_URL` | Base URL of the API, for example `http://localhost:3000/api` |
+
+### Running
+
+```bash
+npm run dev       # start the dev server
+npm run build     # build for production
+npm run preview   # preview the production build
 ```
 
-### Compile and Minify for Production
+## Project structure
 
-```sh
-npm run build
+```
+src/
+├── API/          Axios services for auth, tasks, and users
+├── components/   Login and Task pages, with task logic in a composable
+├── router/       route definitions
+├── store/        user and token state
+└── utils/        date formatting helpers
 ```
